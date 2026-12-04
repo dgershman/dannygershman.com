@@ -106,7 +106,7 @@ h1{font-size:clamp(44px,6vw,72px)}
 .list{margin-top:18px}
 .list div{padding:12px 0;border-top:1px solid var(--rule)}
 .list p{color:var(--slate);font-size:15px;margin-top:2px}
-.fun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:24px}
+.fun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:24px}
 .fun div{border:1px solid var(--rule);padding:18px}
 .fun p{color:var(--slate);font-size:15px;margin-top:6px}
 .fun small{display:block;margin-top:10px;font-size:13px;font-weight:700}
@@ -121,20 +121,52 @@ h1{font-size:clamp(44px,6vw,72px)}
 .contact li{padding:6px 0}
 .contact li span{display:inline-block;width:5.5em;font-size:14px;color:#a9b3bd;font-weight:500}
 .contact a{text-decoration-color:var(--y);text-underline-offset:4px;overflow-wrap:anywhere}
-@media(max-width:1000px){.vals{grid-template-columns:repeat(3,minmax(0,1fr))}.fun{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.top,.book,.split{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.vals{grid-template-columns:repeat(2,minmax(0,1fr))}.fun{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:64px minmax(0,1fr)}.trow{grid-template-columns:minmax(0,1fr);gap:2px;margin-bottom:6px}.trow .lab{white-space:normal}.axis .minor{display:none}.arts li{grid-template-columns:minmax(0,1fr);gap:2px}.nav nav{font-size:14px}}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px;padding-top:36px;border-top:1px solid var(--rule)}
+.fh{font-size:clamp(26px,3vw,34px);margin-top:10px}
+.feat-copy>p{margin-top:12px;max-width:60ch}
+.facts{margin:14px 0 0;padding-left:18px;color:var(--slate);font-size:15px}
+.facts li{margin:4px 0}
+.cta{margin-top:16px}
+.cta a{font-weight:800;font-size:17px;text-decoration-color:var(--y);text-decoration-thickness:3px}
+.crow{background:#101418;color:#eef1f4;border-radius:10px;padding:18px 20px;font-size:14px}
+.crow-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #2c3742;color:#a9b3bd}
+.crow-top .pill{background:var(--y);color:#101418;font-weight:800;padding:2px 10px;border-radius:99px}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed #2c3742}
+.lane.head{color:#a9b3bd;font-size:13px;padding:10px 0 4px;border-bottom:0}
+.lane b{display:block}
+.lane small{display:block;color:#a9b3bd;font-size:13px;overflow-wrap:anywhere}
+.st{font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;white-space:nowrap;color:#101418}
+.s1{background:#6fcf97}.s2{background:#82b4e4}.s3{background:var(--y)}.s4{background:transparent;color:#eef1f4;border:1px solid #a9b3bd}
+.crow .note{font-size:13px;color:#a9b3bd;margin-top:10px}
+.browser{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#0f1a15}
+.chrome{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:var(--rule);flex:none}
+.url{flex:1;margin:0 8px;background:var(--bg);border-radius:6px;padding:3px 10px;font-size:13px;color:var(--slate);white-space:nowrap;overflow:hidden}
+.live{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
+.live em{width:8px;height:8px;border-radius:50%;background:#e5484d;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.live em{animation:none}}
+.screen{position:relative;display:block;aspect-ratio:1280/860;overflow:hidden}
+.screen img{width:100%;height:100%;object-fit:cover;display:block}
+.screen iframe{position:absolute;top:0;left:0;width:1280px;height:860px;border:0;transform-origin:0 0;opacity:0;transition:opacity .4s;pointer-events:none}
+.nowbox{margin-top:16px;background:var(--panel);border-left:4px solid #e5484d;padding:14px 16px}
+.nowbox b{font-size:13px;color:var(--slate);display:block}
+.nowbox strong{font-size:18px;display:block;margin-top:2px}
+.nowbox p{font-size:15px;margin-top:4px}
+@media(max-width:1000px){.vals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.top,.book,.split,.feat{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vals{grid-template-columns:repeat(2,minmax(0,1fr))}.fun{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:64px minmax(0,1fr)}.trow{grid-template-columns:minmax(0,1fr);gap:2px;margin-bottom:6px}.trow .lab{white-space:normal}.axis .minor{display:none}.arts li{grid-template-columns:minmax(0,1fr);gap:2px}.lane{grid-template-columns:minmax(0,1fr) auto}.lane>:first-child{grid-column:1/-1}.lane.head{display:none}.nav nav{font-size:14px}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap"><b>Danny Gershman</b><nav><a href="#work">Work</a><a href="#published">Published</a><a href="#code">Code</a><a href="#contact">Contact</a></nav></div></header>
+<header class="nav"><div class="wrap"><b>Danny Gershman</b><nav><a href="#work">Work</a><a href="#shipped">Shipped</a><a href="#published">Published</a><a href="#code">Code</a><a href="#contact">Contact</a></nav></div></header>
 
 <section class="band hero">
   <div class="wrap top">
     <div>
       <h1>Danny Gershman</h1>
       <p class="lede">I build engineering teams that ship when the stakes are real.</p>
-      <p class="sub">Thirty years writing software. I've led engineering and security teams from a New York live-streaming company to the Air Force's Kessel Run, shipped air-gapped platforms at IL6, run a defense tech company as CEO, and co-wrote the book on securing AI-written code. Next, I want to build for an audience in the hundreds of millions.</p>
+      <p class="sub">Thirty years writing software. I've led engineering and security teams from a New York live-streaming company to the Air Force's Kessel Run, shipped air-gapped platforms at IL6, run a defense tech company as CEO, open-sourced an AI coding harness, and co-wrote the book on securing AI-written code. Next, I want to build for an audience in the hundreds of millions.</p>
     </div>
     <div class="figs">
       <div class="hot"><strong>$6M</strong><span>cut from a DoD cloud bill at Kessel Run</span></div>
@@ -171,6 +203,54 @@ h1{font-size:clamp(44px,6vw,72px)}
   </div>
 </section>
 
+<section class="band" id="shipped">
+  <div class="wrap">
+    <h2>Shipped and running</h2>
+    <p class="intro">Two things I build in public: an open-source harness for running AI coding agents in parallel, and a news site that keeps itself current every day.</p>
+    <div class="feat">
+      <div class="feat-copy">
+        <div class="when"><span class="tag" style="color:var(--ai)">Open source</span><span class="tag">Apache 2.0</span></div>
+        <h3 class="fh">Crow, the AI coding harness</h3>
+        <p>Crow runs several AI coding agents at once, each in its own git worktree, driven straight from a GitHub, GitLab or Jira board. It makes the worktree from a ticket, launches the agent with that ticket's context, tracks the PR through review and merge, answers review feedback and rebases stale branches.</p>
+        <ul class="facts">
+          <li>Works with Claude Code, Codex, Cursor, OpenCode and more</li>
+          <li>A self-hosted daemon written in Swift 6, with a web UI, a CLI and an optional macOS desktop app</li>
+          <li>Label-driven automation: auto-create, auto-respond, auto-merge</li>
+          <li>Runs on macOS and Linux</li>
+        </ul>
+        <p class="cta"><a href="https://github.com/corveil/crow">github.com/corveil/crow</a></p>
+      </div>
+      <div class="crow" role="img" aria-label="Illustration: the crowd daemon turns four tickets into four agents working in separate git worktrees, each heading to a pull request">
+        <div class="crow-top"><span class="pill">crowd</span>4 agents running in parallel</div>
+        <div class="lane head"><span>Ticket</span><span>Agent and worktree</span><span>PR</span></div>
+        <div class="lane"><span><b>#142</b><small>Membership tiers</small></span><span><b>Claude Code</b><small>wt/142-membership-tiers</small></span><span class="st s1">Merged</span></div>
+        <div class="lane"><span><b>#143</b><small>Checkout race condition</small></span><span><b>Codex</b><small>wt/143-checkout-race</small></span><span class="st s2">In review</span></div>
+        <div class="lane"><span><b>#147</b><small>Rate-limit the public API</small></span><span><b>Cursor</b><small>wt/147-rate-limit</small></span><span class="st s3">Coding</span></div>
+        <div class="lane" style="border-bottom:0"><span><b>#151</b><small>Upgrade auth library</small></span><span><b>OpenCode</b><small>wt/151-auth-upgrade</small></span><span class="st s4">Rebasing</span></div>
+        <p class="note">Illustration of a Crow board with example tickets.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="browser">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">lockoutwatch.com</span><span class="live"><em></em>Live</span></div>
+        <a class="screen" id="lwScreen" href="https://lockoutwatch.com" aria-label="Open Lockout Watch"><img src="assets/lockoutwatch.jpg" alt="The Lockout Watch home page showing the lockout day counter and scenario odds"></a>
+      </div>
+      <div class="feat-copy">
+        <div class="when"><span class="tag" style="color:#e5484d">Live site</span><span class="tag">Updated daily</span></div>
+        <h3 class="fh">Lockout Watch</h3>
+        <p>A tracker for the 2026-27 MLB labor fight that fans actually check. I bought the domain, designed it and shipped it. A scheduled Claude agent keeps it current from news reporting several times a day, with no one at the keyboard.</p>
+        <div class="nowbox" aria-live="polite"><b id="lwAsOf">Right now, as of Dec 4, 2026</b><strong id="lwPhase">Lockout underway, day 3</strong><p id="lwHead">Offseason events fall away, with the Cubs Convention canceled and no bargaining sessions scheduled.</p></div>
+        <ul class="facts">
+          <li>Lockout day counter, Opening Day countdown and scenario odds</li>
+          <li>Every proposal, issue by issue, with middle-ground ideas</li>
+          <li>Bargaining timeline and the history of baseball work stoppages</li>
+        </ul>
+        <p class="cta"><a href="https://lockoutwatch.com">lockoutwatch.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band dark" id="published">
   <div class="wrap book">
     <div class="slab">
@@ -196,7 +276,7 @@ h1{font-size:clamp(44px,6vw,72px)}
       <div class="list">
         <div><h3>Zarf</h3><p>Many contributions to the air-gap delivery tool, plus its community meetings. Wrote the Big Bang deployment for Zarf, including air-gap tests.</p></div>
         <div><h3>Platform One Big Bang</h3><p>Changes to pipelines, Helm charts and Iron Bank base images.</p></div>
-        <div><h3>Corveil org</h3><p>The Go codebase behind the Corveil AI gateway. <a href="https://github.com/corveil">github.com/corveil</a></p></div>
+        <div><h3>Crow</h3><p>The open-source AI coding harness, Apache 2.0. <a href="https://github.com/corveil/crow">github.com/corveil/crow</a></p></div>
       </div>
     </div>
     <div>
@@ -214,7 +294,6 @@ h1{font-size:clamp(44px,6vw,72px)}
     <div class="fun">
       <div><h3>Pndr</h3><p>My productivity app with an MCP connector, so AI assistants can work my to-do list alongside mail and calendar.</p><small>pndr.io</small></div>
       <div><h3>Shell CRM</h3><p>A CRM web app plus a Gmail extension with email tracking. Two companies run their pipelines on it.</p><small>Web app and Chrome extension</small></div>
-      <div><h3>Lockout Watch</h3><p>A daily-refreshed dashboard tracking the MLB lockout.</p><small>lockoutwatch.com</small></div>
       <div><h3>XIS Controls</h3><p>Rebuilding the site for my dad's turnstile replacement parts business.</p><small>xiscontrols.com</small></div>
     </div>
   </div>
@@ -285,7 +364,7 @@ document.getElementById('key').innerHTML=cats.map(([k,n])=>`<span><i style="back
 const lx=[14,34,54,74];
 const log=[
  ["lead","Now","Founder and CEO, Radius Method",["Run a defense technology company delivering as a subcontractor to Booz Allen Hamilton, Leidos, Omni Federal and BridgePhase.","Built the contract base: GSA MAS, MDA SHIELD IDIQ, CDAO Tradewinds. Won a subcontract on the Air Force C2SET program in 2026.","Shipped SocketZero (post-quantum encrypted tunneling), Landmine and Sphere (penetration testing) in Go."],["DevSecOps","Kubernetes","Zarf"]],
- ["ai","2026","Built Corveil",["An AI governance platform I wrote in Go: a zero-trust gateway every LLM and MCP call passes through, and a shared organizational memory for people and agents.","Includes a coding-agent harness that runs parallel AI coding sessions across git worktrees."],["Go","LLM gateway","MCP","Coding agents"]],
+ ["ai","2026","Built Corveil",["An AI governance platform I wrote in Go: a zero-trust gateway every LLM and MCP call passes through, and a shared organizational memory for people and agents.","Open-sourced Crow, the AI coding harness that runs agents in parallel git worktrees, under Apache 2.0."],["Go","LLM gateway","MCP","Coding agents"]],
  ["eng","2023","Lead Cloud Engineer, UnITE Software Factory, PEO STRI, US Army",["Deployed AKS clusters with Terraform and Terragrunt on cArmy Azure, with Entra ID and AKS RBAC for permission sets.","Deployed Big Bang with Iron Bank images to AKS, and built GitLab pipelines shipping OneSAF modeling and simulation apps onto it."],["Azure","AKS","Terragrunt","GitLab"]],
  ["eng","2023 to 2024","Senior Cloud Engineer, Big Bang Integration, Platform One, US Air Force",["Onboarded US Space Force weather applications onto Big Bang clusters.","Wrote the Big Bang deployment for Zarf, including air-gap tests, and contributed upstream to Zarf and Big Bang."],["Big Bang","Iron Bank","Zarf","Space Force"]],
  ["sec","2022","Zero Trust SME, Centers for Medicare and Medicaid Services",["Advised leadership on Executive Order 14028 and its memorandums, and briefed the HIGLAS engineering teams."],["Zero Trust","EO 14028"]],
@@ -305,6 +384,22 @@ const arts=[
  ["2018","Moving Target Defense with Polymorphic Applications","US Cybersecurity Magazine, Summer 2018","https://www.uscybersecurity.net/csmag/moving-target-defense-with-polymorphic-applications/"],
  ["2013","Sharing Slides Securely with 10,000 People in Real Time: Socket.IO and Node.js in Production","Talk, NYC Node.js meetup","https://www.meetup.com/nodejs/events/101496572"]
 ];
+const sc=document.getElementById('lwScreen');
+if(/(^|\.)dannygershman\.com$|github\.io$/.test(location.hostname)){
+  const f=document.createElement('iframe');
+  f.src='https://lockoutwatch.com/';f.title='Lockout Watch, live';f.loading='lazy';f.tabIndex=-1;f.setAttribute('aria-hidden','true');
+  f.onload=()=>{f.style.opacity=1};
+  sc.appendChild(f);
+  const fit=()=>{f.style.transform=`scale(${sc.clientWidth/1280})`};
+  const fro=new ResizeObserver(fit);fro.observe(sc);
+}
+fetch('https://lockoutwatch.com/data/status.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const s=Array.isArray(d)?d[0]:d;if(!s||!s.headline)return;
+  const dt=new Date((s.latest_date||s.as_of)+'T12:00:00');
+  document.getElementById('lwAsOf').textContent='Right now, as of '+dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  document.getElementById('lwPhase').textContent=(s.watch_label||s.phase||'')+(s.lockout_day?', day '+s.lockout_day:'');
+  document.getElementById('lwHead').textContent=String(s.headline).replace(/^Day \d+ of the lockout:\s*/i,'').replace(/^./,m=>m.toUpperCase());
+}).catch(()=>{});
 document.getElementById('arts').innerHTML=arts.map(([y,t,w,u])=>`<li><b>${y}</b><div>${u?`<a href="${u}">${t}</a>`:`<span style="font-weight:700;font-size:17px">${t}</span>`}<small>${w}</small></div></li>`).join('');
 }
 </script>
