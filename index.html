@@ -94,6 +94,10 @@ h1{font-size:clamp(44px,6vw,72px)}
 .slab dt{font-weight:700}
 .slab dd{margin:0}
 .slab p{margin-top:18px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btns a{display:inline-block;text-decoration:none;font-weight:800;font-size:15px;padding:10px 16px;border-radius:6px;border:2px solid #101418;color:#101418}
+.btns a:first-child{background:#101418;color:var(--y)}
+.btns a:hover{transform:translateY(-1px)}
 .arts{list-style:none;margin:20px 0 0;padding:0}
 .arts li{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #2c3742}
 .arts b{color:var(--y);font-size:14px}
@@ -253,6 +257,7 @@ h1{font-size:clamp(44px,6vw,72px)}
       <div class="s">Securing AI in the Age of Autonomous Code: A Practical Guide to ModSecOps</div>
       <dl><dt>Authors</dt><dd>Danny Gershman and Dustin Hilgaertner</dd><dt>Published</dt><dd>December 2025, 148 pages</dd><dt>ISBN</dt><dd>9798218888718</dd></dl>
       <p>The first comprehensive guide to securing AI-assisted development. It introduces ModSecOps, the framework I developed: LLM proxies as one control point for every model call, and agents reviewing AI-written code before a human ever reads it. It grew out of the Before The Commit podcast, which I co-host.</p>
+      <div class="btns"><a href="https://www.amazon.com/dp/B0G7J6BN6V">Buy it on Amazon</a><a href="https://beforethecommit.riverside.com/">Listen to the podcast</a></div>
     </div>
     <div>
       <h2>Published</h2>
@@ -373,7 +378,7 @@ document.getElementById('log').innerHTML=log.map(([k,w,t,b,ch],i)=>`<div class="
 const arts=[
  ["2026","When AI Writes the Vulnerability: Securing the Cognitive Layer of Modern Development","ISACA Journal, Volume 2","https://www.isaca.org/resources/isaca-journal/issues/2026/volume-2/when-ai-writes-the-vulnerability-securing-the-cognitive-layer-of-modern-development"],
  ["2025","AI-Powered Software Factories: Accelerating the Mission in the Era of Great Power Competition","US Cybersecurity Magazine, Fall 2025","https://www.uscybersecurity.net/csmag/ai-powered-software-factories-accelerating-the-mission-in-the-era-of-great-power-competition/"],
- ["2025","Before The Commit podcast","Co-host, ongoing",""],
+ ["2025","Before The Commit podcast","Co-host with Dustin Hilgaertner, ongoing","https://beforethecommit.riverside.com/"],
  ["2020","Identity and Transmission Based Authentication","US Cybersecurity Magazine, Winter 2020","https://www.uscybersecurity.net/writer/danny-gershman/"],
  ["2019","Unisquatting: IDN Homograph Attacks","US Cybersecurity Magazine","https://www.uscybersecurity.net/csmag/unisquatting-idn-homograph-attacks/"],
  ["2018","Moving Target Defense with Polymorphic Applications","US Cybersecurity Magazine, Summer 2018","https://www.uscybersecurity.net/csmag/moving-target-defense-with-polymorphic-applications/"],
