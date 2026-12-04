@@ -238,14 +238,9 @@ h1{font-size:clamp(44px,6vw,72px)}
       <div class="feat-copy">
         <div class="when"><span class="tag" style="color:#e5484d">Live site</span><span class="tag">Updated daily</span></div>
         <h3 class="fh">Lockout Watch</h3>
-        <p>A tracker for the 2026-27 MLB labor fight that fans actually check. I bought the domain, designed it and shipped it. A scheduled Claude agent keeps it current from news reporting several times a day, with no one at the keyboard.</p>
-        <div class="nowbox" aria-live="polite"><b id="lwAsOf">Right now, as of Dec 4, 2026</b><strong id="lwPhase">Lockout underway, day 3</strong><p id="lwHead">Offseason events fall away, with the Cubs Convention canceled and no bargaining sessions scheduled.</p></div>
-        <ul class="facts">
-          <li>Lockout day counter, Opening Day countdown and scenario odds</li>
-          <li>Every proposal, issue by issue, with middle-ground ideas</li>
-          <li>Bargaining timeline and the history of baseball work stoppages</li>
-        </ul>
+        <p>A live tracker for the 2026-27 MLB labor talks, kept current by a scheduled Claude agent.</p>
         <p class="cta"><a href="https://lockoutwatch.com">lockoutwatch.com</a></p>
+        <p style="margin-top:6px;color:var(--slate)">I built it.</p>
       </div>
     </div>
   </div>
@@ -393,13 +388,6 @@ if(/(^|\.)dannygershman\.com$|github\.io$/.test(location.hostname)){
   const fit=()=>{f.style.transform=`scale(${sc.clientWidth/1280})`};
   const fro=new ResizeObserver(fit);fro.observe(sc);
 }
-fetch('https://lockoutwatch.com/data/status.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-  const s=Array.isArray(d)?d[0]:d;if(!s||!s.headline)return;
-  const dt=new Date((s.latest_date||s.as_of)+'T12:00:00');
-  document.getElementById('lwAsOf').textContent='Right now, as of '+dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-  document.getElementById('lwPhase').textContent=(s.watch_label||s.phase||'')+(s.lockout_day?', day '+s.lockout_day:'');
-  document.getElementById('lwHead').textContent=String(s.headline).replace(/^Day \d+ of the lockout:\s*/i,'').replace(/^./,m=>m.toUpperCase());
-}).catch(()=>{});
 document.getElementById('arts').innerHTML=arts.map(([y,t,w,u])=>`<li><b>${y}</b><div>${u?`<a href="${u}">${t}</a>`:`<span style="font-weight:700;font-size:17px">${t}</span>`}<small>${w}</small></div></li>`).join('');
 }
 </script>
