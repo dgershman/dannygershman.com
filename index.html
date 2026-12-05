@@ -3,6 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Google Analytics (GA4). The measurement ID lives here and nowhere else.
+   While it is the placeholder, nothing loads and nothing is sent. */
+const GA_MEASUREMENT_ID='G-NHF63G0E53';
+(()=>{
+  const id=GA_MEASUREMENT_ID;
+  if(!/^G-[A-Z0-9]{4,}$/.test(id)||/^G-X+$/.test(id))return;
+  const s=document.createElement('script');
+  s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);
+  document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments)}
+  window.gtag=gtag;
+  gtag('js',new Date());
+  gtag('config',id);
+  /* Key links: enhanced measurement's outbound clicks skip mailto:, and a named event is easier to report on. */
+  const keyLink=a=>{
+    let u;try{u=new URL(a.href)}catch(_){return null}
+    if(u.protocol==='mailto:')return 'email';
+    const h=u.hostname.replace(/^www\./,''),p=u.pathname.replace(/\/+$/,'');
+    if(/(^|\.)amazon\.[a-z.]+$/.test(h))return 'book';
+    if(/(^|\.)riverside\.com$/.test(h))return 'podcast';
+    if(h==='github.com')return p.toLowerCase()==='/dgershman'?'github':'github_project';
+    if(h==='x.com'||h==='twitter.com')return 'x';
+    if(/(^|\.)linkedin\.com$/.test(h))return 'linkedin';
+    return null;
+  };
+  const onClick=e=>{
+    if(e.type==='auxclick'&&e.button!==1)return;
+    const a=e.target instanceof Element&&e.target.closest('a[href]');
+    const name=a&&keyLink(a);
+    if(name)gtag('event','key_link_click',{link_name:name,link_url:name==='email'?'mailto:':a.href});
+  };
+  document.addEventListener('click',onClick,true);
+  document.addEventListener('auxclick',onClick,true);
+})();
+</script>
 <meta name="theme-color" content="#0a0b0d">
 <meta property="og:title" content="Danny Gershman">
 <meta property="og:description" content="AI-native engineering leader, security executive, author of Before The Commit.">
@@ -11,7 +48,9 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@dannygnc">
 <link rel="canonical" href="https://dannygershman.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101418'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='28' text-anchor='middle' fill='%23ffd84a'%3EDG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Danny Gershman</title>
 <meta name="description" content="Danny Gershman: engineering leader, security executive, author of Before The Commit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
