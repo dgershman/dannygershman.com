@@ -16,8 +16,8 @@ python3 -m http.server 8000
 
 The site uses Google Analytics 4 (gtag.js), loaded `async` from `<head>`.
 
-- **Measurement ID:** set once, in `const GA_MEASUREMENT_ID` near the top of `<head>` in `index.html`. It is currently the placeholder `G-XXXXXXXXXX`. To go live, replace it with the real ID from the GA4 web stream for `https://dannygershman.com`.
-- **Placeholder guard:** while the ID is the placeholder (or not a valid `G-…` ID), the gtag script is never requested, so no data goes to Google and nothing errors.
+- **Measurement ID:** set once, in `const GA_MEASUREMENT_ID` near the top of `<head>` in `index.html`. It is `G-CBG4S6GLE6`, the GA4 web stream for `https://dannygershman.com`.
+- **Placeholder guard:** if the ID is ever set back to the placeholder `G-XXXXXXXXXX` (or not a valid `G-…` ID), the gtag script is never requested, so no data goes to Google and nothing errors.
 - **Events:** GA4 enhanced measurement records page views and outbound clicks. On top of that, one delegated click listener sends a `key_link_click` event with `link_name` and `link_url` for the key links:
 
   | `link_name` | Links |
