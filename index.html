@@ -142,6 +142,20 @@ h1{font-size:clamp(44px,6vw,72px)}
 .st{font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;white-space:nowrap;color:#101418}
 .s1{background:#6fcf97}.s2{background:#82b4e4}.s3{background:var(--y)}.s4{background:transparent;color:#eef1f4;border:1px solid #a9b3bd}
 .crow .note{font-size:13px;color:#a9b3bd;margin-top:10px}
+.arch{background:#101418;color:#eef1f4;border-radius:10px;padding:18px 20px;font-size:14px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.25fr) 22px minmax(0,1fr);align-items:stretch}
+.arr{display:flex;align-items:center;justify-content:center;color:var(--y);font-weight:800}
+.down{text-align:center;color:var(--y);font-weight:800;padding:6px 0;grid-column:3}
+.box{border:1px solid #2c3742;border-radius:8px;padding:10px 12px}
+.box b{display:block;font-size:13px;color:#a9b3bd;font-weight:700;margin-bottom:6px}
+.box.core{border:2px solid var(--y)}
+.box.core b{color:var(--y)}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{padding:2px 0;font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.pills span{font-size:12px;background:#1d2630;padding:2px 7px;border-radius:4px}
+.arch .note{font-size:13px;color:#a9b3bd;margin-top:10px}
+@media(max-width:600px){.arow{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(90deg);height:22px}.arch .arow:nth-child(2){display:none}.arch .arow:nth-child(3){margin-top:16px;padding-top:16px;border-top:1px dashed #2c3742}}
 .browser{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#0f1a15}
 .chrome{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
 .chrome i{width:10px;height:10px;border-radius:50%;background:var(--rule);flex:none}
@@ -237,7 +251,7 @@ h1{font-size:clamp(44px,6vw,72px)}
     </div>
     <h3 style="margin-top:48px">What I've shipped for teams running AI</h3>
     <div class="tools">
-      <div><h3>Corveil AI and MCP gateway</h3><p>One governed endpoint for Claude Code, Cursor, Codex and Claude Desktop. Model usage, budgets, policy and audit in one view, feeding a company knowledge graph that agents build on.</p><a href="https://corveil.com">corveil.com</a></div>
+      <div><h3>Post-quantum by default</h3><p>Hybrid ML-KEM TLS in front of Corveil, and a post-quantum key exchange inside SocketZero's tunnels. Harvest-now, decrypt-later doesn't get a foothold.</p><a href="https://corveil.com/docs">corveil.com/docs</a></div>
       <div><h3>Tool-Call X-ray</h3><p>Reads Claude Code and Codex session logs in the browser and prices the waste: failed, repeated and looping tool calls, resent context, and secrets that leaked into transcripts.</p><a href="https://corveil.com/x-ray">corveil.com/x-ray</a></div>
       <div><h3>Claude Code and Desktop rollout</h3><p>A Claude Code plugin that signs a team up and routes it through the gateway in one command, plus MDM profiles for macOS and Intune that deploy Claude Desktop with single sign-on.</p><a href="https://github.com/corveil/claude-plugins">github.com/corveil/claude-plugins</a></div>
       <div><h3>LiteLLM callback</h3><p>A PyPI package that copies a LiteLLM proxy's conversations into the company knowledge graph after each response, without touching the request path.</p><a href="https://github.com/corveil/corveil-litellm">github.com/corveil/corveil-litellm</a></div>
@@ -259,7 +273,39 @@ h1{font-size:clamp(44px,6vw,72px)}
 <section class="band" id="shipped">
   <div class="wrap">
     <h2>Shipped and running</h2>
-    <p class="intro">Two things I build in public: an open-source harness for running AI coding agents in parallel, and a news site that keeps itself current every day.</p>
+    <p class="intro">An AI platform, an open-source agent harness, and a site an agent keeps current. All running today.</p>
+    <div class="feat">
+      <div class="feat-copy">
+        <div class="when"><span class="tag" style="color:var(--ai)">AI platform</span><span class="tag">SaaS or self-hosted</span></div>
+        <h3 class="fh">Corveil, one governed door for every AI tool</h3>
+        <p>Every AI client in a company runs through one endpoint: Claude Code, Cursor, Codex, Claude Desktop and 16 more. The gateway handles sign-in, PII guardrails, budgets and audit. Everything that passes through it, plus about 60 sources like GitHub, Jira, Slack and Salesforce, becomes Corvus: a company knowledge graph with provenance on every answer. Agents act on it.</p>
+        <ul class="facts">
+          <li>Workforce agents are a source, a trigger and a channel. Off-list tools are never offered, with dry runs, spend caps and human approval gates built in.</li>
+          <li>Builder turns a plain-language request into a working tool in seven stages, tests first.</li>
+          <li>Post-quantum TLS with hybrid ML-KEM, and controls mapped to NIST AI RMF and ISO/IEC 42001.</li>
+          <li>Managed SaaS, or self-hosted on AWS GovCloud, even fully disconnected.</li>
+        </ul>
+        <p class="cta"><a href="https://corveil.com">corveil.com</a></p>
+      </div>
+      <div class="arch" role="img" aria-label="Diagram: AI clients connect through the Corveil gateway to models and MCP servers; gateway traffic and about 60 sources feed the Corvus knowledge graph, which Workforce agents and Builder use">
+        <div class="arow">
+          <div class="box"><b>20 AI clients</b><div class="pills"><span>Claude Code</span><span>Cursor</span><span>Codex</span><span>Claude Desktop</span><span>Copilot</span><span>Gemini CLI</span><span>LangChain</span><span>+13</span></div></div>
+          <div class="arr">&rarr;</div>
+          <div class="box core"><b>Corveil gateway</b><ul><li>SSO and roles</li><li>PII and topic guardrails</li><li>Budgets per team, user, agent</li><li>MCP gateway</li><li>One audit trail</li></ul></div>
+          <div class="arr">&rarr;</div>
+          <div class="box"><b>Models and MCP servers</b><ul><li>Hosted or self-hosted models</li><li>External MCP tools, per-user</li></ul></div>
+        </div>
+        <div class="arow"><div class="down">&darr;</div></div>
+        <div class="arow">
+          <div class="box"><b>~60 sources</b><div class="pills"><span>GitHub</span><span>Jira</span><span>Slack</span><span>Zoom</span><span>Drive</span><span>Salesforce</span><span>Okta</span></div></div>
+          <div class="arr">&rarr;</div>
+          <div class="box core"><b>Corvus knowledge graph</b><ul><li>Graph, vector, relational, time series, files</li><li>Provenance on every answer</li><li>Access follows the user</li></ul></div>
+          <div class="arr">&rarr;</div>
+          <div class="box"><b>Agents</b><ul><li>Workforce: scheduled and triggered Workers</li><li>Builder: request to shipped tool</li></ul></div>
+        </div>
+        <p class="note">How Corveil fits together, from corveil.com and its docs.</p>
+      </div>
+    </div>
     <div class="feat">
       <div class="feat-copy">
         <div class="when"><span class="tag" style="color:var(--ai)">Open source</span><span class="tag">Apache 2.0</span></div>
@@ -413,7 +459,7 @@ document.getElementById('key').innerHTML=cats.map(([k,n])=>`<span><i style="back
 const lx=[14,34,54,74];
 const log=[
  ["lead","Now","Founder and CEO, Radius Method",["Run a defense technology company delivering as a subcontractor to Booz Allen Hamilton, Leidos, Omni Federal and BridgePhase. Contract vehicles: GSA MAS, MDA SHIELD IDIQ, CDAO Tradewinds. Won a subcontract on the Air Force C2SET program in 2026.","Built the Crystal Tower software factory on Amazon EKS for the TRMC 5GAT program.","SocketZero: zero-trust tunneling with a post-quantum key exchange and AES-GCM, carrying TCP and UDP over WebSockets, with a desktop app and a mobile client. Top contributor across 1,300+ commits since 2023.","Landmine: a deception platform that plants honeytokens (DNS, SMTP, AWS keys, certificates, signed decoy documents, Kubernetes, MySQL, RDP, Windows folders), fingerprints whoever trips one and alerts Slack and email. I wrote nearly all of its 400+ human commits, and it deploys air-gapped with Zarf.","Sphere, a penetration testing platform."],["Post-quantum","Deception tech","Amazon EKS","Zarf"]],
- ["ai","2026","Built Corveil, the AI and MCP gateway",["One governed endpoint that Claude Code, Cursor, Codex and Claude Desktop run through, with model usage, budgets, policy and audit in one view.","Every conversation feeds Corvus, a company knowledge graph with row-level access and provenance on every answer, which Workforce agents and Builder build on.","Shipped the edges teams touch: a Claude Code plugin, Claude Desktop MDM profiles with SSO, a LiteLLM callback on PyPI, and Tool-Call X-ray.","Open-sourced Crow, the AI coding harness that runs agents in parallel git worktrees, under Apache 2.0."],["LLM gateway","MCP","Knowledge graph","Agents","Claude Code"]],
+ ["ai","2026","Built Corveil, the AI and MCP gateway",["One governed endpoint that 20 AI clients run through, from Claude Code, Cursor and Codex to Claude Desktop, with model usage, budgets, policy and audit in one view. Runs as SaaS or self-hosted on AWS GovCloud, even disconnected.","Every conversation feeds Corvus, a company knowledge graph with row-level access and provenance on every answer, which Workforce agents and Builder build on.","Shipped the edges teams touch: a Claude Code plugin, Claude Desktop MDM profiles with SSO, a LiteLLM callback on PyPI, and Tool-Call X-ray.","Open-sourced Crow, the AI coding harness that runs agents in parallel git worktrees, under Apache 2.0."],["LLM gateway","MCP","Knowledge graph","Agents","Claude Code"]],
  ["eng","2023","Lead Cloud Engineer, UnITE Software Factory, PEO STRI, US Army",["Deployed AKS clusters with Terraform and Terragrunt on cArmy Azure, with Entra ID and AKS RBAC for permission sets.","Deployed Big Bang with Iron Bank images to AKS, and built GitLab pipelines shipping OneSAF modeling and simulation apps onto it."],["Azure","AKS","Terragrunt","GitLab"]],
  ["eng","2023 to 2024","Senior Cloud Engineer, Big Bang Integration, Platform One, US Air Force",["Onboarded US Space Force weather applications onto Big Bang clusters.","Wrote the Big Bang deployment for Zarf, including air-gap tests, and contributed upstream to Zarf and Big Bang."],["Big Bang","Iron Bank","Zarf","Space Force"]],
  ["sec","2022","Zero Trust SME, Centers for Medicare and Medicaid Services",["Advised leadership on Executive Order 14028 and its memorandums, and briefed the HIGLAS engineering teams."],["Zero Trust","EO 14028"]],
