@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Google Analytics (GA4). Same tag and key_link_click handler as the homepage.
+   On this page every link carries data-link-name, so every click is named. */
+const GA_MEASUREMENT_ID='G-NHF63G0E53';
+(()=>{
+  const id=GA_MEASUREMENT_ID;
+  if(!/^G-[A-Z0-9]{4,}$/.test(id)||/^G-X+$/.test(id))return;
+  const s=document.createElement('script');
+  s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);
+  document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments)}
+  window.gtag=gtag;
+  gtag('js',new Date());
+  gtag('config',id);
+  /* Key links: enhanced measurement's outbound clicks skip mailto:, and a named event is easier to report on. */
+  const keyLink=a=>{
+    let u;try{u=new URL(a.href)}catch(_){return null}
+    if(u.protocol==='mailto:')return 'email';
+    const h=u.hostname.replace(/^www\./,''),p=u.pathname.replace(/\/+$/,'');
+    if(/(^|\.)amazon\.[a-z.]+$/.test(h))return 'book';
+    if(/(^|\.)riverside\.com$/.test(h))return 'podcast';
+    if(h==='github.com')return p.toLowerCase()==='/dgershman'?'github':'github_project';
+    if(h==='x.com'||h==='twitter.com')return 'x';
+    if(/(^|\.)linkedin\.com$/.test(h))return 'linkedin';
+    return null;
+  };
+  const onClick=e=>{
+    if(e.type==='auxclick'&&e.button!==1)return;
+    const a=e.target instanceof Element&&e.target.closest('a[href]');
+    const name=a&&(a.dataset.linkName||keyLink(a));
+    if(name)gtag('event','key_link_click',{link_name:name,link_url:name==='email'?'mailto:':a.href});
+  };
+  document.addEventListener('click',onClick,true);
+  document.addEventListener('auxclick',onClick,true);
+})();
+</script>
+<meta name="theme-color" content="#0a0b0d">
+<title>Danny Gershman | Links</title>
+<meta name="description" content="Links for Danny Gershman: Pndr, LockoutWatch, the Before The Commit podcast and book, Notable Past, Corveil, Radius Method, and socials.">
+<link rel="canonical" href="https://dannygershman.com/links/">
+<meta property="og:title" content="Danny Gershman | Links">
+<meta property="og:description" content="Ventures, books, the Before The Commit podcast, and where to find Danny Gershman online.">
+<meta property="og:url" content="https://dannygershman.com/links/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danny Gershman">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@dannygnc">
+<meta name="twitter:title" content="Danny Gershman | Links">
+<meta name="twitter:description" content="Ventures, books, the Before The Commit podcast, and where to find Danny Gershman online.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Same palette, type and HUD details as the homepage (index.html), cut down to one mobile-first column. */
+:root{color-scheme:dark;--bg:#0a0b0d;--ink:#e9e7e2;--slate:#8d939a;--rule:#22262b;--panel:#101215;--deep:#050607;--y:#ffd84a;--mono:'JetBrains Mono',ui-monospace,monospace;--display:Archivo,Inter,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+h1,h2,h3{margin:0;font-family:var(--display);font-stretch:118%;text-transform:uppercase;font-weight:800;letter-spacing:.005em}
+p{margin:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto}
+.nav{border-bottom:1px solid var(--rule);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.nav b{font-family:var(--display);font-stretch:118%;text-transform:uppercase;letter-spacing:.04em;font-weight:800;display:flex;align-items:center;gap:10px}
+.nav b::before{content:"";width:9px;height:9px;background:var(--y);animation:blink 1.4s steps(2) infinite}
+.nav span{font:500 13px/1 var(--mono);color:var(--slate);letter-spacing:.08em}
+@keyframes blink{50%{opacity:.15}}
+.hero{position:relative;isolation:isolate;padding-top:clamp(28px,6vw,48px);padding-bottom:8px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/56px 56px;opacity:.6;-webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse at 70% 20%,#000 10%,transparent 72%)}
+h1{font-size:clamp(38px,10.5vw,64px);line-height:.95}
+.lede{font-size:clamp(18px,4.6vw,21px);line-height:1.35;font-weight:700;margin-top:14px;max-width:34ch}
+.lede::after{content:"_";color:var(--y);animation:blink 1s steps(2) infinite;margin-left:2px}
+.lbl{display:block;font:500 13px/1.4 var(--mono);letter-spacing:.16em;color:var(--y);margin-bottom:12px;text-transform:uppercase}
+.group{margin-top:clamp(36px,8vw,52px)}
+h2{font-size:clamp(24px,6.6vw,34px);line-height:1.02}
+.intro{color:var(--slate);margin-top:8px;font-size:15px}
+/* Link rows: the whole row is the tap target, at least 60px tall. */
+.links{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--ink)}
+.links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:10px 6px;border-bottom:1px solid var(--rule);text-decoration:none;transition:background .2s}
+.links a::after{content:"\2197";font:500 16px/1 var(--mono);color:var(--slate);transition:color .2s,transform .2s}
+.links a:not([target])::after{content:"\2192"}
+.links b{display:block;font-size:17px;font-weight:700;line-height:1.3}
+.links small{display:block;font:500 13px/1.4 var(--mono);color:var(--slate);margin-top:2px;overflow-wrap:anywhere}
+.links a:hover,.links a:focus-visible{background:linear-gradient(90deg,rgba(255,216,74,.07),transparent 85%);color:var(--ink)}
+.links a:hover::after,.links a:focus-visible::after{color:var(--y);transform:translate(2px,-2px)}
+.links .sub a{padding-left:34px;position:relative;min-height:54px}
+.links .sub a::before{content:"\2514";position:absolute;left:10px;top:50%;transform:translateY(-58%);font:400 15px/1 var(--mono);color:#3a4047}
+.links .sub b{font-size:16px;font-weight:600}
+/* Books: the homepage's yellow slab for Before The Commit, a quieter panel for Notable Past. */
+.slab{background:var(--y);color:#101418;padding:clamp(20px,5vw,32px);margin-top:16px;box-shadow:0 0 0 1px var(--y),0 30px 80px -30px rgba(255,216,74,.45)}
+.slab .t{font-family:var(--display);font-stretch:118%;text-transform:uppercase;font-size:clamp(28px,8vw,42px);font-weight:800;line-height:1;letter-spacing:-.01em}
+.slab .s{font-size:17px;font-weight:700;margin-top:12px;line-height:1.3}
+.slab .by{font-size:14px;margin-top:10px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:clamp(20px,5vw,32px);margin-top:16px}
+.panel .t{font-family:var(--display);font-stretch:118%;text-transform:uppercase;font-size:clamp(26px,7vw,36px);font-weight:800;line-height:1}
+.btns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:20px}
+.btns a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:10px 16px;border-radius:6px;border:2px solid currentColor;text-decoration:none;font:800 15px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;transition:transform .2s,box-shadow .2s}
+.btns small{font:500 12px/1 var(--mono);text-transform:none;letter-spacing:0;opacity:.75}
+.btns a:hover{transform:translateY(-1px)}
+.slab .btns a{color:#101418;border-color:#101418}
+.slab .btns a:first-child{background:#101418;color:var(--y)}
+.slab .btns a:hover{color:#101418}
+.slab .btns a:first-child:hover{color:var(--y)}
+.slab a:focus-visible{outline-color:#101418}
+.panel .btns a{color:var(--ink);border-color:var(--rule)}
+.panel .btns a:hover,.panel .btns a:focus-visible{border-color:var(--y);color:var(--y);box-shadow:0 0 18px -6px rgba(255,216,74,.5)}
+.social{display:grid;grid-template-columns:minmax(0,1fr)}
+footer{margin-top:clamp(44px,9vw,64px);border-top:1px solid var(--rule);padding-top:18px;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));font:500 12px/1.5 var(--mono);color:var(--slate);letter-spacing:.08em;text-transform:uppercase}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+@media(min-width:480px){.btns{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.btns a{flex-direction:column;justify-content:center;gap:6px;text-align:center}.social{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav pad"><div class="wrap"><b>Danny Gershman</b><span>/links</span></div></header>
+
+<main class="pad">
+  <section class="hero">
+    <div class="wrap">
+      <span class="lbl">00 // Links</span>
+      <h1>Danny Gershman</h1>
+      <p class="lede">Engineering leader, security executive, co-author of Before The Commit.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="group" aria-labelledby="ventures">
+      <span class="lbl">01 // Build</span>
+      <h2 id="ventures">Ventures and projects</h2>
+      <ul class="links">
+        <li><a href="https://pndr.io/" target="_blank" rel="noopener" data-link-name="pndr"><span><b>Pndr</b><small>Productivity app with an MCP connector</small></span></a></li>
+        <li class="sub"><a href="https://pndr.io/claude-mcp" target="_blank" rel="noopener" data-link-name="pndr_mcp"><span><b>Pndr MCP server</b><small>pndr.io/claude-mcp</small></span></a></li>
+        <li><a href="https://lockoutwatch.com/" target="_blank" rel="noopener" data-link-name="lockoutwatch"><span><b>LockoutWatch</b><small>Live tracker for the 2026-27 MLB labor talks</small></span></a></li>
+        <li class="sub"><a href="https://lockoutwatch.beehiiv.com/subscribe" target="_blank" rel="noopener" data-link-name="lockoutwatch_newsletter"><span><b>LockoutWatch newsletter</b><small>Sign up</small></span></a></li>
+        <li><a href="https://beforethecommit.com/" target="_blank" rel="noopener" data-link-name="btc_site"><span><b>Before The Commit</b><small>Podcast and book site</small></span></a></li>
+        <li class="sub"><a href="https://beforethecommit.riverside.com/" target="_blank" rel="noopener" data-link-name="podcast"><span><b>Podcast</b><small>Riverside</small></span></a></li>
+        <li class="sub"><a href="https://podcasts.apple.com/us/podcast/before-the-commit/id1825463283" target="_blank" rel="noopener" data-link-name="podcast_apple"><span><b>Apple Podcasts</b><small>Before The Commit</small></span></a></li>
+        <li class="sub"><a href="https://open.spotify.com/show/16x5Uw1TubUr0RNtr4N1YP" target="_blank" rel="noopener" data-link-name="podcast_spotify"><span><b>Spotify</b><small>Before The Commit</small></span></a></li>
+        <li class="sub"><a href="https://www.youtube.com/@beforethecommit" target="_blank" rel="noopener" data-link-name="podcast_youtube"><span><b>YouTube</b><small>@beforethecommit</small></span></a></li>
+        <li><a href="https://corveil.com/" target="_blank" rel="noopener" data-link-name="corveil"><span><b>Corveil</b><small>AI and MCP gateway</small></span></a></li>
+        <li><a href="https://radiusmethod.com/" target="_blank" rel="noopener" data-link-name="radius_method"><span><b>Radius Method</b><small>Defense technology company</small></span></a></li>
+        <li><a href="https://dannygershman.com/" data-link-name="resume_site"><span><b>This resume site</b><small>dannygershman.com</small></span></a></li>
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="btc-book">
+      <span class="lbl">02 // Book</span>
+      <div class="slab">
+        <h2 class="t" id="btc-book">Before The Commit</h2>
+        <p class="s">Securing AI in the Age of Autonomous Code: A Practical Guide to ModSecOps</p>
+        <p class="by">Danny Gershman and Dustin Hilgaertner</p>
+        <div class="btns">
+          <a href="https://www.amazon.com/dp/B0G7J6BN6V" target="_blank" rel="noopener" data-link-name="book">Paperback<small>Amazon</small></a>
+          <a href="https://www.amazon.com/dp/B0G62XX5K5" target="_blank" rel="noopener" data-link-name="book_kindle">Kindle<small>Amazon</small></a>
+          <a href="https://www.amazon.com/dp/B0GL521989" target="_blank" rel="noopener" data-link-name="book_audiobook">Audiobook<small>Amazon</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="np-book">
+      <span class="lbl">03 // Book</span>
+      <div class="panel">
+        <h2 class="t" id="np-book">Notable Past</h2>
+        <div class="btns">
+          <a href="https://www.amazon.com/dp/B0G2NP7F4B" target="_blank" rel="noopener" data-link-name="notable_past_kindle">Kindle<small>Amazon</small></a>
+          <a href="https://www.amazon.com/dp/B0G2SQKDV7" target="_blank" rel="noopener" data-link-name="notable_past_paperback">Paperback<small>Amazon</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="socials">
+      <span class="lbl">04 // Uplink</span>
+      <h2 id="socials">Socials</h2>
+      <ul class="links social">
+        <li><a href="https://x.com/dannygnc" target="_blank" rel="noopener" data-link-name="x"><span><b>X</b><small>@dannygnc</small></span></a></li>
+        <li><a href="https://www.linkedin.com/in/dannygershman" target="_blank" rel="noopener" data-link-name="linkedin"><span><b>LinkedIn</b><small>in/dannygershman</small></span></a></li>
+        <li><a href="https://www.instagram.com/dannygnc/" target="_blank" rel="noopener" data-link-name="instagram"><span><b>Instagram</b><small>@dannygnc</small></span></a></li>
+        <li><a href="https://www.threads.com/@dannygnc" target="_blank" rel="noopener" data-link-name="threads"><span><b>Threads</b><small>@dannygnc</small></span></a></li>
+        <li><a href="https://www.facebook.com/danny.gershman" target="_blank" rel="noopener" data-link-name="facebook"><span><b>Facebook</b><small>danny.gershman</small></span></a></li>
+        <li><a href="https://github.com/dgershman" target="_blank" rel="noopener" data-link-name="github"><span><b>GitHub</b><small>dgershman</small></span></a></li>
+      </ul>
+    </section>
+
+    <footer>Danny Gershman // dannygershman.com/links</footer>
+  </div>
+</main>
+<div class="grain" aria-hidden="true"></div>
+</body>
+</html>
