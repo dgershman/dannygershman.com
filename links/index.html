@@ -28,6 +28,8 @@ const GA_MEASUREMENT_ID='G-NHF63G0E53';
     if(h==='github.com')return p.toLowerCase()==='/dgershman'?'github':'github_project';
     if(h==='x.com'||h==='twitter.com')return 'x';
     if(/(^|\.)linkedin\.com$/.test(h))return 'linkedin';
+    if(h==='corveil.com')return 'corveil';
+    if(h==='lockoutwatch.com')return 'lockoutwatch';
     return null;
   };
   const onClick=e=>{
